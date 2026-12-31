@@ -6,94 +6,108 @@ Facharbeit_Kryptologie_cpp ist ein in C++ geschriebenes Programm, das im Rahmen 
 Es veranschaulicht, wie sich die Sicherheitsstandards bei der Passwortspeicherung über die Jahre entwickelt haben. 
 Das Projekt enthält ein iterativ aufgebautes Authentifizierungssystem sowie verschiedene forensische Tools (Brute-Force, Rainbow-Tables), um diese Sicherheitsstandards einem praktischen Stresstest zu zeigen.
 
-
-![menü Vorschau](data/img/menu_preview.png)
+**[Facharbeit als PDF lesen](facharbeit_informatik_davidwahab.pdf) · [Code der Abgabe ansehen](https://github.com/dev-dawud/Facharbeit_Kryptologie_cpp/tree/v1.0.0) · [Zum Hauptmenü im Code](src/main.cpp)**
 
 ---
 
+
+> **Hinweis**
+
+> Verwende ausschließlich erfundene Testdaten. 
+Version 1 speichert Passwörter absichtlich im Klartext. 
+Das Programm ist ein Schulprojekt und für echte Benutzerkonten ungeeignet.
+
+
 ## Voraussetzungen
+
 - Compiler version muss mind. die version **C++ 17** (oder neuer) sein
-- Das Projekt nutzt die `<windows.h>` Header Datei und ist somit nur für Windows optimiert. 
-Für Linux/MacOS müssen Bibliotheken wie `<chrono>` oder `<ctime>` als Ersatz implementiert und der Code leicht angepasst werden.
+- Die Anwendung verwendet Windows-Funktionen über `<windows.h>` und ist somit nur für Windows optimiert.
+- Für Linux/MacOS Alternativen müssen Bibliotheken wie `<chrono>` oder `<ctime>` als Ersatz implementiert und der Code leicht angepasst werden.
+- Beliebige IDEs  funktionieren, am sichersten ist man bei visual Studio´.
+
+> Hinweis:
+> Die Bibliotheken für MD5 und SHA-256 sind im Repository enthalten. 
+> Für den Vergleich der Login-Versionen brauchst du keine externe Passwortliste.
+
 
 ## Installation
 
-Nutze ``git clone`` um das Projekt im beliebigen Projektverzeichnis zu klonen oder lade das Projekt direkt über Github herunter.
+### 1. Projekt herunterladen
 
-```bash
+Öffne PowerShell in dem Ordner, in dem du das Projekt ablegen möchtest.
+
+```powershell
 git clone https://github.com/dev-dawud/Facharbeit_Kryptologie_cpp.git
+cd Facharbeit_Kryptologie_cpp
 ```
 
-Nachdem das Projekt heruntergeladen wurde, ist es wichtig, die ``rockyou.txt`` aus folgendem [Repository](https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt) von Github herunter zu laden und entpacken.
-WICHTIG: die datei muss in den Ordner ``data/list`` liegen bzw. verschoben werden:
-1. ```bash
-   cd Facharbeit_Kryptologie_cpp/data/list
-   ```
+Alternativ kannst du auf der [Repository-Seite](https://github.com/dev-dawud/Facharbeit_Kryptologie_cpp) unter Code -> Download ZIP das Projekt herunterladen.
+Entpacke das Archiv vollständig und öffne den entpackten Ordner.
 
-### Compilereinstellungen & Sicherheitshinweise
-1. Bevor das Programm ausgeführt wird, wäre es ratsam in der IDE unbedingt vom **Debug**-Modus in den **Release (x64)**-Modus zu wechseln. 
-Nur so erhältt man die volle Performance, die besonders für die Brute-Force Algorithmen entscheidend ist.
-2. Da das Programm auffällige Algorithmen wie Brute-Force simuliert, kann es vorkommen, dass der Windows Defender oder andere Antivirenprogramme fälschlicherweise anschlagen.
-Es wird empfohlen, den Projektordner vor dem Kompilieren auf die Whitelist zu setzen.
+Nachdem das Projekt heruntergeladen wurde, ist es wichtig, die ``rockyou.txt`` aus folgendem [Repository](https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt) von Github herunter zu laden und entpacken.
+
+>WICHTIG: die datei muss in den Ordner ``data/list`` liegen bzw. verschoben werden:
+
+ ```bash
+ cd Facharbeit_Kryptologie_cpp/data/list
+ ```
+
+### 2. Projekt in beliebiger IDE öffnen und starten
+
+>#### Compilereinstellungen & Sicherheitshinweise
+
+>1. Bevor das Programm ausgeführt wird, wäre es ratsam in der IDE unbedingt vom **Debug**-Modus in den **Release (x64)**-Modus zu wechseln. 
+>Nur so erhält man die volle Performance, die besonders für die Brute-Force Algorithmen entscheidend ist.
+>2. Da das Programm auffällige Algorithmen wie Brute-Force simuliert, kann es vorkommen, dass der Windows Defender oder andere Antivirenprogramme fälschlicherweise beim ausführen anschlagen.
+>Es wird empfohlen, den Projektordner vor dem Kompilieren auf die Whitelist zu setzen.
+
+(Beispiel für Visual Studio)
+1. Öffne die Projektmappe [AuthSystem_Facharbeit_2026.slnx](AuthSystem_Facharbeit_2026.slnx) in Visual Studio.
+2. Starte die Anwendung mit **Strg + F5**. Im Konsolenfenster sollte jetzt das  abgebildete Hauptmenü erscheinen.
+
+![menü Vorschau](data/img/menu_preview.png)
+
 
 ## Nutzung
 Im folgenden wird ein Beispiel Programm ausgeführt: 
+
+1. Wähle im Hauptmenü **1. Versionen** und anschließend **Version 3**.
+2. Registriere zwei erfundene Konten, etwa `anna@example.org` und `ben@example.org`. Verwende für beide dasselbe erfundene Testpasswort.
+3. Wiederhole die beiden Registrierungen in **Version 4** mit denselben Testdaten.
+4. Öffne die folgenden `data/user/v3_users_dat.txt ` und `data/user/v4_users_dat.txt` Dateien in einem Texteditor und vergleiche die Hashwerte jeweils innerhalb einer Datei.
+
+Weitere Nutzungsmöglichkeiten:
+(start vom Hauptmenü)
 
 1. Über Option 4 die Stärke des gewünschten Passworts messen
 2. Über Option 3 einen Hash des Passworts erzeugen (MD5 oder SHA-256, mit ode ohne Salt)
 3. Den Hash kopieren und über Option 2 mit den Hacker-Tools testen
 4. Über Option 1 die verschiedenen Login versionen ausprobieren, testen und vergleichen
    
----
 
-# Projektumfang & Features
-
-## Versionen des Login-Systems
-
-![versionen Vorschau](data/img/versions_preview.png)
-
-### Version 1 – Klartext (unsicher)
-[main_v1_unsicher.h](include/src/versionen/main_v1_unsicher.h)
-
-- Passwörter sind in Klartext gespeichert
-- einfaches Konsolenmenü
-- keinerlei kryptographischen Verfahren
-- dient als Grundlage für die anderen Versionen
-
-### Version 2 – MD5 Hashing
-[main_v2_hashing_MD5.h](include/src/versionen/main_v2_hashing_MD5.h)
-
-- Passwörter werden durch MD5 gehasht
-- Passwörter dadurch nicht mehr im Klartext gespeichert
-
-### Version 3 – SHA-256 Hashing
-[main_v3_hashing_SHA256.h](include/src/versionen/main_v3_hashing_SHA256.h)
-
-- umstellung auf moderneres kryptographisches Verfahren (SHA-256)
-- erhöhte Sicherheit gegenüber MD5
-
-### Version 4 – Salting
-[main_v4_salted_hashing.h](include/src/versionen/main_v4_salted_hashing.h)
-
-- Einführung von Salt
-- Wiederstandsfähiger gegenüber Rainbow Tables
-- gleiche Passwörter erhalten unterschiedliche Hashwerte
-- Einführung vom entfernen sensible Daten aus dem ram
-
-### Version 5 – Peppering
-[main_v5_peppered_hashing.h](include/src/versionen/main_v5_peppered_hashing.h) | [AuthManager-v5.h](include/src/versionen/backend/AuthManager-v5.h)
-
-- einführung von einem nicht veränderbaren Peppers
-- Erschwert Angriffe
-
-### Version 6 – Zwei Faktor Authentifizierung
-[main_v6_2fa.h](include/src/versionen/main_v6_2fa.h) | [AuthManager.h](include/src/versionen/backend/AuthManager.h)
-
-- Implementierung von 2fa (6 stelliger Sicherheitscode)
+>Hinweis: Die [Git-Regeln](.gitignore) schließen die lokal erzeugten Textdateien unter `data/user/` von der Versionsverwaltung aus.
 
 ---
 
-## Forensische Tools (Hacker-Tools)
+## Projektumfang
+
+### Die sechs Versionen des Login-Systems
+
+| Version | Was ändert sich? | Quellcode |
+| --- | --- | --- |
+| 1. Klartext | Das Passwort steht direkt in der Benutzerdatei. Dieses bewusst unsichere Beispiel bildet den Ausgangspunkt. | [Version 1](include/src/versionen/main_v1_unsicher.h) |
+| 2. MD5 | Das Programm berechnet vor dem Speichern einen MD5-Hash des Passworts. | [Version 2](include/src/versionen/main_v2_hashing_MD5.h) |
+| 3. SHA-256 | Die Hashfunktion wechselt zu SHA-256. Gleiche Passwörter ergeben weiterhin gleiche Hashwerte. | [Version 3](include/src/versionen/main_v3_hashing_SHA256.h) |
+| 4. Salt | Bei jeder Registrierung erzeugt das Programm einen zufälligen Salt mit 16 Zeichen. | [Version 4](include/src/versionen/main_v4_salted_hashing.h) |
+| 5. Pepper | Zusätzlich fließt ein gemeinsamer Wert in die Berechnung ein. Der Pepper steht hier zu Demonstrationszwecken im Quellcode und ist damit öffentlich. | [Version 5](include/src/versionen/main_v5_peppered_hashing.h) · [Logik](include/src/versionen/backend/AuthManager-v5.h) |
+| 6. Simulierter zweiter Anmeldeschritt | Das Programm zeigt einen sechsstelligen Code im selben Konsolenfenster an. Eine SMS wird dabei nicht verschickt. | [Version 6](include/src/versionen/main_v6_2fa.h) · [Logik](include/src/versionen/backend/AuthManager.h) |
+
+
+![Versionen Vorschau](data/img/versions_preview.png)
+
+---
+
+## Forensische Tools
 
 Die Tools zeigen verschiedene Angriffsmethoden und zeigen, wie unsicher die früheren Versionen sind.
 
@@ -142,7 +156,10 @@ Die Tools zeigen verschiedene Angriffsmethoden und zeigen, wie unsicher die frü
 ### Passwortstärke tester (Entropie)
 [entropy.h](include/src/entropy.h)
 
-- Berechnet die Passwortstärke mit der Shannon-Entropie: `H = n × log₂(s)`
+Berechnet die Passwortstärke mit der Shannon-Entropie.
+Dabei hat die Entropieanzeige Grenzen.
+Die Formel `H = n × log₂(96)` setzt voraus, dass jedes der `n` Zeichen unabhängig und gleichverteilt aus 96 Möglichkeiten gewählt wird. 
+Für zwei gleich lange ASCII-Eingaben zeigt das Programm daher denselben Wert an, selbst wenn eine nur aus einem wiederholten Buchstaben besteht.
 
 Tabelle der möglichen Ergebnisse:
 
@@ -155,11 +172,41 @@ Tabelle der möglichen Ergebnisse:
 | ≥ 100    | Sehr stark   |
 
 ---
+## Ergebnisse und Erkenntnisse
 
-## Contributing
-Dies ist ein Schulprojekt für meine Facharbeit, daher ist das Projekt grundsätzlich abgeschlossen. 
-Konstruktives Feedback oder Vorschläge zur Codeoptimierung sind dennoch jederzeit willkommen.
-Eröffne dafür einfach ein Issue oder erstelle einen Pull Request.
+Im Rahmen meiner Facharbeit konnte ich untersuchen, welchen Einfluss
+verschiedene Verfahren der Passwortspeicherung auf die Sicherheit
+eines Authentifizierungssystems haben.
+
+Dabei haben sich insbesondere folgende Erkenntnisse ergeben:
+
+- Der Wechsel von MD5 zu SHA-256 allein reicht für eine sichere
+  Passwortspeicherung nicht aus.
+- Individuelle Salts sorgen dafür, dass identische Passwörter
+  unterschiedliche Hashwerte erhalten.
+- Ein Pepper kann eine zusätzliche Sicherheitsebene bieten,
+  sofern er getrennt von den Benutzerdaten und dem Quellcode
+  gespeichert wird.
+- Die Sicherheit eines Authentifizierungssystems hängt vom
+  Zusammenspiel mehrerer Sicherheitsmaßnahmen ab.
+
+Für ein produktives Authentifizierungssystem würde ich heute
+ein speziell für die Passwortspeicherung entwickeltes Verfahren
+wie Argon2id verwenden.
+
+Die vollständigen Versuchsergebnisse, Messwerte und deren
+Auswertung sind in meiner [Facharbeit](facharbeit_informatik_davidwahab.pdf)
+zu finden.
+
+
+## Projektstand und Feedback
+
+Die Facharbeit entstand im Schuljahr 2025/26. 
+Der Tag [v1.0.0](https://github.com/dev-dawud/Facharbeit_Kryptologie_cpp/tree/v1.0.0) hält den ursprünglichen Code vom 17. Mai 2026 fest. 
+Auf `main` liegen die öffentliche PDF ohne Unterschrift und die nach der Abgabe überarbeitete Dokumentation.
+
+Feedback zur Verständlichkeit, zum C++ Code und zu den Beispielen ist willkommen. Wenn dir ein Fehler auffällt, kannst du ein [Issue eröffnen](https://github.com/dev-dawud/Facharbeit_Kryptologie_cpp/issues).
+
 
 ## Verwendete Bibliotheken
 
@@ -173,3 +220,4 @@ Eröffne dafür einfach ein Issue oder erstelle einen Pull Request.
 ## Lizenz
 
 Dieses Projekt steht unter der MIT Lizenz - weitere Informationen finden Sie in der Datei [LICENSE](LICENSE).
+Für die eingebundenen Bibliotheken gelten die jeweiligen Lizenzhinweise.
