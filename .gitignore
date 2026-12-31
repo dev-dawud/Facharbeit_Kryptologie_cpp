@@ -1,26 +1,28 @@
-﻿ .vs/
-x64/
-debug/
-release/
+﻿.vs/
+*.user
+*.suo
 *.ipch
 *.sdf
-*.pdb
-*.obj
-*.log
-*.tlog
-*.lastbuildstate
-*.idb
 *.db
 *.opendb
 *.vsidx
 
-.vs/
+[Dd]ebug/
+[Rr]elease/
 x64/
-*.user
-*.suo
+x86/
+build/
 
-Debug/
-Release/
+*.obj
+*.pdb
+*.idb
+*.log
+*.tlog
+*.lastbuildstate
 
-data/*.txt
-data/list/*.txt
+/data/*.txt
+/data/list/*.txt
+/data/user/*.txt
+
+/*.pdf
+!/facharbeit_informatik_davidwahab.pdf
